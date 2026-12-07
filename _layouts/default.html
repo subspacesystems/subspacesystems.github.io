@@ -18,6 +18,7 @@
   {% endif %}
   <script src="https://www.google.com/recaptcha/api.js"></script>
   {% seo %}
+  {% feed_meta %}
 </head>
 <body>
   <nav class="navbar">
@@ -31,6 +32,7 @@
       </label>
       <ul class="nav-links">
         {% for link in site.data.navigation %}
+        {% if link.requires_posts and site.posts.size == 0 %}{% continue %}{% endif %}
         <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
         {% endfor %}
       </ul>
@@ -67,6 +69,7 @@
       </div>
       <ul class="footer-links">
         {% for link in site.data.navigation %}
+        {% if link.requires_posts and site.posts.size == 0 %}{% continue %}{% endif %}
         <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
         {% endfor %}
         <li><a href="{{ '/legal/privacy/' | relative_url }}">Privacy Policy</a></li>

@@ -23,6 +23,18 @@ aerospace to embedded platforms and cloud infrastructure.</p>
 
 </div>
 
+{% assign news = site.posts | where: "featured", true | first %}
+{% if news %}
+<div id="front-news">
+<a href="{{ news.url | relative_url }}">
+<span class="news-kind">News</span>
+<span class="front-news-title">{{ news.title }}</span>
+<time datetime="{{ news.date | date_to_xmlschema }}">{{ news.date | date: '%B %-d, %Y' }}</time>
+<span aria-hidden="true">&rarr;</span>
+</a>
+</div>
+{% endif %}
+
 <div id="front-products" class="part">
 
 <h1>Our Products</h1>
