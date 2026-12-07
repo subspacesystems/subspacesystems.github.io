@@ -1,0 +1,29 @@
+---
+layout: default
+title: News
+description: Announcements and news from Subspace Systems, including Drydock releases.
+---
+
+<div id="news-list" class="part">
+  {% if site.posts.size > 0 %}
+  <ol class="news-items">
+    {% for post in site.posts %}
+    <li>
+      <article class="news-item">
+        <p class="news-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+          {% if post.press_release %}<span class="news-kind">Press Release</span>{% endif %}
+        </p>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 40 }}{% endif %}</p>
+        <a class="news-more" href="{{ post.url | relative_url }}" aria-label="Read: {{ post.title | escape }}">Read more &rarr;</a>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="narrow note news-empty">No news yet. Check back soon.</p>
+  {% endif %}
+
+  <p class="news-feed note"><a href="{{ '/feed.xml' | relative_url }}">Subscribe with RSS</a></p>
+</div>

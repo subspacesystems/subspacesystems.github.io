@@ -16,9 +16,26 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-paginate
 
 google_analytics: G-44XSHHD2C1
 
-paginate: 5
-paginate_path: "/blog/page:num/"
+# News posts live in _posts/ as YYYY-MM-DD-slug.md and are served at /news/slug/.
+# Unfinished posts go in _drafts/ (no date in the filename); preview them with
+# `bundle exec jekyll serve --drafts`. GitHub Pages never publishes drafts.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /news/:title/
+
+# Shown at the end of posts with `press_release: true`.
+press:
+  about: >-
+    Subspace Systems builds practical software for people who design and make things, including
+    Drydock, a free and open-source desktop 3D modeler. The company also provides systems and
+    software architecture consulting for aerospace, embedded and cloud projects. Subspace Systems
+    is based in the Pacific Northwest.
+  contact_name: Tyrel Haveman
+  contact_url: /contact/

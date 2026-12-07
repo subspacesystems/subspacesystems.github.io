@@ -12,6 +12,11 @@ image: /assets/images/products/drydock/drydock-house.png
     <img src="{{ '/assets/images/products/drydock/drydock-lockup.svg' | relative_url }}" alt="Subspace Drydock" class="dd-lockup" />
     <p class="dd-lede">A free desktop 3D modeler for buildings, rooms, furniture, products and anything else you can
       draw. Sketch flat shapes and pull them into solids, like drawing on paper with depth.</p>
+    {% assign dd_news = site.tags.drydock | first %}
+    {% if dd_news %}
+    <p class="dd-news"><a href="{{ dd_news.url | relative_url }}"><span class="news-kind">News</span>
+      {{ dd_news.title }} &rarr;</a></p>
+    {% endif %}
     <ul class="product-tags">
       {% for tag in dd.tags %}<li>{{ tag }}</li>{% endfor %}
     </ul>

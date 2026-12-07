@@ -4,8 +4,10 @@
   url: /products/
 - title: Services
   url: /services/
-#- title: Blog
-#  url: /blog/
+# Hidden until the first post is published in _posts/.
+- title: News
+  url: /news/
+  requires_posts: true
 - title: About
   url: /about/
 - title: Contact

@@ -1288,3 +1288,242 @@ code {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------------------------------------------------------------------------
+   News (/news/, posts, home "News" strip, Drydock page link)
+   --------------------------------------------------------------------------- */
+
+// Small label chip ("News", "Press Release"), same shape as .product-tags.
+.news-kind {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $color-secondary;
+  border: 1px solid $color-space-700;
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  line-height: 1.4;
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: $color-muted;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+#news-list {
+  background-color: $color-background;
+  padding-top: 4rem;
+  padding-bottom: 10rem;
+}
+
+.news-items {
+  list-style: none;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0;
+
+  > li {
+    border-bottom: 1px solid $color-space-700;
+    padding: 2rem 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+}
+
+.news-item {
+  h2 {
+    margin: 0 0 0.75rem;
+
+    a {
+      color: $color-text;
+
+      &:hover {
+        color: $color-secondary;
+      }
+    }
+  }
+
+  p:not(.news-meta) {
+    margin: 0 0 0.75rem;
+  }
+}
+
+.news-more {
+  font-weight: 500;
+}
+
+.news-empty {
+  text-align: center;
+}
+
+.news-feed {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+// A single post. Everything sits in one readable column.
+.news-post {
+  background-color: $color-background;
+  padding-top: 4rem;
+  padding-bottom: 10rem;
+
+  > * {
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  > .news-meta {
+    margin-bottom: 2rem;
+  }
+}
+
+.news-body {
+  font-size: 1.1rem;
+  line-height: 1.75;
+
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  h3 {
+    margin-top: 2rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  li::marker {
+    color: $color-secondary;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 4px solid $color-accent-1;
+    color: $color-muted;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  figure {
+    margin: 2rem 0;
+  }
+
+  figcaption {
+    color: $color-muted;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid $color-space-700;
+    margin: 2.5rem 0;
+  }
+}
+
+.press-end {
+  background-color: $color-space-850;
+  border: 1px solid $color-space-700;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin-top: 3rem;
+
+  h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.press-end-mark {
+  text-align: center;
+  color: $color-muted;
+  letter-spacing: 0.3em;
+  margin-top: 1.5rem;
+}
+
+.news-back {
+  margin-top: 3rem;
+}
+
+// One-line strip under the home hero for the newest `featured: true` post.
+#front-news {
+  background-color: $color-space-850;
+  border-top: 1px solid $color-space-700;
+  border-bottom: 1px solid $color-space-700;
+
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1rem;
+    color: $color-text;
+
+    &:hover .front-news-title {
+      color: $color-secondary;
+    }
+  }
+
+  .front-news-title {
+    font-weight: 500;
+  }
+
+  time {
+    color: $color-muted;
+    font-size: 0.95rem;
+  }
+}
+
+// Link to the newest post tagged `drydock`, in the Drydock page hero.
+.dd-news {
+  margin: 0 0 1rem;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    color: $color-text;
+
+    &:hover {
+      color: $color-secondary;
+    }
+  }
+}
+
+@media screen and (max-width: 975px) {
+  #news-list,
+  .news-post {
+    padding: 2rem 1rem 7rem;
+  }
+
+  .press-end {
+    padding: 1.5rem;
+  }
+}
